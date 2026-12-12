@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>a~project — официальная страница</title>
+<style>
+  /* ---------- Шрифты (fontsource CDN) ---------- */
+  @font-face{
+    font-family:'Yeseva One';font-style:normal;font-weight:400;font-display:swap;
+    src:url('https://cdn.jsdelivr.net/fontsource/fonts/yeseva-one@latest/cyrillic-400-normal.woff2') format('woff2');
+    unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+  }
+  @font-face{
+    font-family:'Yeseva One';font-style:normal;font-weight:400;font-display:swap;
+    src:url('https://cdn.jsdelivr.net/fontsource/fonts/yeseva-one@latest/latin-400-normal.woff2') format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+FEFF,U+FFFD;
+  }
+  @font-face{
+    font-family:'Alegreya';font-style:normal;font-weight:400;font-display:swap;
+    src:url('https://cdn.jsdelivr.net/fontsource/fonts/alegreya@latest/cyrillic-400-normal.woff2') format('woff2');
+    unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+  }
+  @font-face{
+    font-family:'Alegreya';font-style:normal;font-weight:400;font-display:swap;
+    src:url('https://cdn.jsdelivr.net/fontsource/fonts/alegreya@latest/latin-400-normal.woff2') format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+FEFF,U+FFFD;
+  }
+  @font-face{
+    font-family:'Alegreya';font-style:normal;font-weight:700;font-display:swap;
+    src:url('https://cdn.jsdelivr.net/fontsource/fonts/alegreya@latest/cyrillic-700-normal.woff2') format('woff2');
+    unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+  }
+  @font-face{
+    font-family:'Alegreya';font-style:normal;font-weight:700;font-display:swap;
+    src:url('https://cdn.jsdelivr.net/fontsource/fonts/alegreya@latest/latin-700-normal.woff2') format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+FEFF,U+FFFD;
+  }
+
+  /* ---------- База ---------- */
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:#060301;
+    color:#e9d8bd;
+    font-family:'Alegreya',Georgia,serif;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  #starfield{
+    position:fixed;inset:0;width:100%;height:100%;
+    z-index:0;pointer-events:none;
+  }
+  .vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 35%, rgba(255,120,20,.10), rgba(6,3,1,0) 45%, rgba(0,0,0,.55) 100%);
+  }
+  .page{position:relative;z-index:2}
+
+  /* ---------- Светящийся текст ---------- */
+  .glow-text{
+    font-family:'Yeseva One',serif;
+    background:linear-gradient(180deg,#ffe3a1 0%,#ffb648 45%,#ff8c14 70%,#b85e00 100%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 0 10px rgba(255,140,20,.55)) drop-shadow(0 0 28px rgba(255,110,0,.30)) drop-shadow(0 3px 4px rgba(0,0,0,.9));
+    animation:emberPulse 3.2s ease-in-out infinite;
+  }
+  @keyframes emberPulse{
+    0%,100%{filter:drop-shadow(0 0 10px rgba(255,140,20,.50)) drop-shadow(0 0 26px rgba(255,110,0,.26)) drop-shadow(0 3px 4px rgba(0,0,0,.9))}
+    50%{filter:drop-shadow(0 0 16px rgba(255,160,40,.75)) drop-shadow(0 0 40px rgba(255,120,0,.40)) drop-shadow(0 3px 4px rgba(0,0,0,.9))}
+  }
+
+  /* ---------- Шапка ---------- */
+  header.hero{
+    min-height:92vh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:48px 20px 32px;
+  }
+  .hero h1{display:flex;flex-direction:column;align-items:center;line-height:1.05}
+  .hero h1 .line-big{font-size:clamp(2.6rem,8vw,5.2rem);letter-spacing:.02em}
+  .hero h1 .line-small{font-size:clamp(1.1rem,3vw,1.7rem);margin:.35em 0;letter-spacing:.15em}
+  .hero .tagline{
+    margin-top:26px;font-size:clamp(.95rem,2vw,1.15rem);
+    color:#c9a06a;letter-spacing:.28em;text-transform:uppercase;
+  }
+  nav.top-nav{
+    margin-top:44px;display:flex;gap:clamp(14px,4vw,42px);flex-wrap:wrap;justify-content:center;
+  }
+  nav.top-nav a{
+    color:#f0c070;text-decoration:none;font-family:'Yeseva One',serif;
+    font-size:clamp(.95rem,2vw,1.1rem);letter-spacing:.08em;
+    padding:8px 4px;position:relative;transition:color .25s,text-shadow .25s;
+  }
+  nav.top-nav a::after{
+    content:'';position:absolute;left:0;right:0;bottom:0;height:2px;
+    background:linear-gradient(90deg,transparent,#ff9a20,transparent);
+    transform:scaleX(0);transition:transform .3s ease;
+  }
+  nav.top-nav a:hover{color:#ffd98a;text-shadow:0 0 14px rgba(255,150,40,.8)}
+  nav.top-nav a:hover::after{transform:scaleX(1)}
+  .scroll-hint{
+    margin-top:56px;color:#8a6a45;font-size:1.4rem;
+    animation:bob 2.2s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(10px);opacity:1}}
+
+  /* ---------- Секции ---------- */
+  main{max-width:960px;margin:0 auto;padding:20px 20px 60px;display:flex;flex-direction:column;gap:70px}
+  section{scroll-margin-top:40px}
+  h2.section-title{
+    font-size:clamp(1.7rem,4.5vw,2.6rem);text-align:center;margin-bottom:34px;
+  }
+  .card{
+    background:rgba(22,11,4,.72);
+    border:1px solid rgba(255,150,50,.28);
+    border-radius:14px;
+    padding:clamp(24px,5vw,44px);
+    box-shadow:0 0 30px rgba(255,110,10,.08), inset 0 0 60px rgba(255,110,10,.04);
+    backdrop-filter:blur(4px);
+    transition:border-color .3s, box-shadow .3s, transform .3s;
+  }
+  .card:hover{
+    border-color:rgba(255,170,70,.5);
+    box-shadow:0 0 46px rgba(255,120,20,.16), inset 0 0 70px rgba(255,110,10,.06);
+    transform:translateY(-3px);
+  }
+
+  /* ---------- Кнопки ---------- */
+  .btn{
+    display:inline-block;cursor:pointer;text-decoration:none;text-align:center;
+    font-family:'Yeseva One',serif;letter-spacing:.06em;
+    border-radius:10px;transition:transform .2s, box-shadow .25s, background .25s, color .25s;
+    border:none;
+  }
+  .btn-primary{
+    font-size:clamp(1.05rem,2.6vw,1.35rem);
+    padding:16px 44px;color:#2a1200;
+    background:linear-gradient(180deg,#ffd98a 0%,#ffa63a 45%,#e07800 100%);
+    box-shadow:0 0 22px rgba(255,150,40,.45), 0 4px 0 #7a3c00, inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 38px rgba(255,170,60,.7), 0 6px 0 #7a3c00, inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .btn-primary:active{transform:translateY(2px);box-shadow:0 0 18px rgba(255,150,40,.5), 0 2px 0 #7a3c00}
+  .btn-ghost{
+    font-size:1rem;padding:12px 30px;color:#f0c070;background:transparent;
+    border:1px solid rgba(255,150,50,.55);
+    box-shadow:0 0 12px rgba(255,140,30,.15) inset;
+  }
+  .btn-ghost:hover{background:rgba(255,140,30,.12);color:#ffe0a8;box-shadow:0 0 18px rgba(255,150,40,.35)}
+
+  /* ---------- Скачивание ---------- */
+  .download-wrap{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+  .download-note{color:#a5825c;font-size:.95rem}
+  .download-hint{color:#6f5638;font-size:.85rem;font-style:italic}
+  .file-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px dashed rgba(255,150,50,.4);border-radius:8px;
+    padding:6px 14px;color:#c9a06a;font-size:.9rem;
+  }
+
+  /* ---------- Проходка ---------- */
+  .pass-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,40px);align-items:center}
+  @media(max-width:700px){.pass-grid{grid-template-columns:1fr}}
+  .pass-price{text-align:center}
+  .pass-price .price{font-family:'Yeseva One',serif;font-size:clamp(2.6rem,7vw,4rem)}
+  .pass-price .per{color:#a5825c;margin-top:6px}
+  .pass-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+  .pass-list li{padding-left:28px;position:relative;color:#dcc39c}
+  .pass-list li::before{
+    content:'✦';position:absolute;left:0;top:0;color:#ff9a20;
+    text-shadow:0 0 10px rgba(255,150,40,.8);
+  }
+  .pass-actions{grid-column:1/-1;text-align:center;margin-top:8px}
+
+  /* ---------- Описание / заглушка ---------- */
+  .stub-block{
+    border:1px dashed rgba(255,150,50,.45);
+    border-radius:10px;padding:26px 28px;position:relative;
+    background:rgba(255,140,30,.04);
+    color:#b99b72;line-height:1.75;font-size:1.05rem;
+  }
+  .stub-block .stub-label{
+    position:absolute;top:-12px;left:22px;background:#160b04;
+    padding:2px 12px;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;
+    color:#ff9a20;border:1px solid rgba(255,150,50,.45);border-radius:6px;
+  }
+  .stub-block p + p{margin-top:14px}
+
+  /* ---------- Подвал ---------- */
+  footer{
+    text-align:center;padding:40px 20px 46px;color:#7a5f40;font-size:.9rem;
+    border-top:1px solid rgba(255,150,50,.15);margin-top:30px;
+  }
+
+  /* ---------- Модальное окно ---------- */
+  .modal-overlay{
+    position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.75);backdrop-filter:blur(3px);
+    display:flex;align-items:center;justify-content:center;padding:20px;
+    opacity:0;visibility:hidden;transition:opacity .3s, visibility .3s;
+  }
+  .modal-overlay.open{opacity:1;visibility:visible}
+  .modal-box{
+    width:min(460px,100%);background:#170c04;border:1px solid rgba(255,160,60,.45);
+    border-radius:14px;padding:34px 30px;text-align:center;
+    box-shadow:0 0 60px rgba(255,120,20,.25);
+    transform:translateY(24px) scale(.96);transition:transform .3s ease;
+  }
+  .modal-overlay.open .modal-box{transform:translateY(0) scale(1)}
+  .modal-box h3{font-family:'Yeseva One',serif;font-size:1.6rem;margin-bottom:8px}
+  .modal-box .modal-price{font-family:'Yeseva One',serif;font-size:2.2rem;margin:14px 0 4px}
+  .modal-box p{color:#b99b72;font-size:.95rem;line-height:1.6}
+  .modal-box input{
+    width:100%;margin:20px 0 6px;padding:12px 16px;border-radius:8px;
+    background:#0c0602;border:1px solid rgba(255,150,50,.4);color:#e9d8bd;
+    font-family:'Alegreya',serif;font-size:1rem;outline:none;transition:border-color .25s, box-shadow .25s;
+  }
+  .modal-box input:focus{border-color:#ffa63a;box-shadow:0 0 14px rgba(255,150,40,.35)}
+  .modal-box input::placeholder{color:#6f5638}
+  .modal-buttons{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+
+  /* ---------- Тост ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(80px);
+    z-index:60;background:#1c0e04;border:1px solid rgba(255,160,60,.55);
+    color:#ffd98a;padding:14px 26px;border-radius:10px;font-size:.98rem;
+    box-shadow:0 0 26px rgba(255,130,20,.35);opacity:0;
+    transition:transform .35s ease, opacity .35s ease;pointer-events:none;
+    max-width:calc(100vw - 40px);text-align:center;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+<div class="vignette"></div>
+
+<div class="page">
+
+  <header class="hero">
+    <h1>
+      <span class="line-big glow-text">welcome</span>
+      <span class="line-small glow-text">to</span>
+      <span class="line-big glow-text">a~project</span>
+    </h1>
+    <p class="tagline">официальная страница проекта</p>
+    <nav class="top-nav">
+      <a href="#download">Скачать</a>
+      <a href="#pass">Проходка</a>
+      <a href="#about">Описание</a>
+    </nav>
+    <div class="scroll-hint">▼</div>
+  </header>
+
+  <main>
+
+    <!-- СКАЧИВАНИЕ -->
+    <section id="download">
+      <h2 class="section-title glow-text">Скачать клиент</h2>
+      <div class="card download-wrap">
+        <span class="file-badge">⬇ app.exe · версия 0.1.0 · заглушка</span>
+        <a class="btn btn-primary" href="app.exe" download id="downloadBtn">Скачать .exe</a>
+        <p class="download-note">Один файл — распаковка не нужна. Запусти и играй.</p>
+        <p class="download-hint">Подсказка: положи файл app.exe рядом с index.html в репозитории — тогда прямая ссылка заработает на GitHub Pages.</p>
+      </div>
+    </section>
+
+    <!-- ПРОХОДКА -->
+    <section id="pass">
+      <h2 class="section-title glow-text">Покупка проходки</h2>
+      <div class="card">
+        <div class="pass-grid">
+          <div class="pass-price">
+            <div class="price glow-text">199 ₽</div>
+            <div class="per">разовый взнос · заглушка цены</div>
+          </div>
+          <ul class="pass-list">
+            <li>Доступ к закрытым регионам проекта</li>
+            <li>Приоритетный вход без очереди</li>
+            <li>Именная роль и метка в списке игроков</li>
+            <li>Поддержка развития проекта</li>
+          </ul>
+          <div class="pass-actions">
+            <button class="btn btn-primary" id="buyBtn">Купить проходку</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ОПИСАНИЕ -->
+    <section id="about">
+      <h2 class="section-title glow-text">О проекте</h2>
+      <div class="card">
+        <div class="stub-block">
+          <span class="stub-label">текст-заглушка</span>
+          <p>Здесь будет краткое описание проекта. Этот абзац — заглушка: замени его на свой рассказ о мире, правилах, особенностях и планах развития.</p>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+          <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 a~project · одностраничник для GitHub Pages
+  </footer>
+</div>
+
+<!-- МОДАЛКА ПОКУПКИ -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h3 id="modalTitle" class="glow-text">Покупка проходки</h3>
+    <p>Введи свой ник на проекте — проходка привяжется к нему автоматически.</p>
+    <div class="modal-price glow-text">199 ₽</div>
+    <input type="text" id="nickInput" placeholder="Твой никнейм" maxlength="24">
+    <div class="modal-buttons">
+      <button class="btn btn-primary" id="payBtn">Оплатить</button>
+      <button class="btn btn-ghost" id="cancelBtn">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ================= Звёздное небо ================= */
+  var canvas = document.getElementById('starfield');
+  var ctx = canvas.getContext('2d');
+  var stars = [];
+  var sparkles = [];
+  var viewW = 0, viewH = 0, dpr = 1;
+
+  function buildSky(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    viewW = window.innerWidth;
+    viewH = window.innerHeight;
+    canvas.width = viewW * dpr;
+    canvas.height = viewH * dpr;
+    canvas.style.width = viewW + 'px';
+    canvas.style.height = viewH + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    stars = [];
+    sparkles = [];
+    var starCount = Math.round(viewW * viewH / 9000);
+    var i;
+    for (i = 0; i < starCount; i++){
+      stars.push({
+        x: Math.random() * viewW,
+        y: Math.random() * viewH,
+        r: 0.4 + Math.random() * 1.3,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.4 + Math.random() * 1.4,
+        warm: Math.random() < 0.55
+      });
+    }
+    var sparkCount = Math.max(4, Math.round(starCount / 22));
+    for (i = 0; i < sparkCount; i++){
+      sparkles.push({
+        x: Math.random() * viewW,
+        y: Math.random() * viewH,
+        len: 5 + Math.random() * 9,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.25 + Math.random() * 0.6
+      });
+    }
+  }
+
+  function drawSky(t){
+    ctx.clearRect(0, 0, viewW, viewH);
+    var i, s, a;
+
+    for (i = 0; i < stars.length; i++){
+      s = stars[i];
+      a = 0.25 + 0.75 * Math.abs(Math.sin(t * 0.001 * s.speed + s.phase));
+      ctx.beginPath();
+      ctx.fillStyle = s.warm
+        ? 'rgba(255,205,130,' + a.toFixed(3) + ')'
+        : 'rgba(255,244,224,' + a.toFixed(3) + ')';
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    for (i = 0; i < sparkles.length; i++){
+      s = sparkles[i];
+      a = Math.pow(Math.abs(Math.sin(t * 0.001 * s.speed + s.phase)), 3);
+      if (a < 0.05) continue;
+      var L = s.len * (0.6 + a * 0.8);
+      ctx.strokeStyle = 'rgba(255,190,90,' + (a * 0.9).toFixed(3) + ')';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(s.x - L, s.y); ctx.lineTo(s.x + L, s.y);
+      ctx.moveTo(s.x, s.y - L); ctx.lineTo(s.x, s.y + L);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(255,230,170,' + a.toFixed(3) + ')';
+      ctx.arc(s.x, s.y, 1.6, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function loop(t){
+    drawSky(t);
+    window.requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('resize', buildSky);
+  buildSky();
+  window.requestAnimationFrame(loop);
+
+  /* ================= Тост ================= */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 3200);
+  }
+
+  /* ================= Модалка ================= */
+  var overlay = document.getElementById('modalOverlay');
+  var buyBtn = document.getElementById('buyBtn');
+  var cancelBtn = document.getElementById('cancelBtn');
+  var payBtn = document.getElementById('payBtn');
+  var nickInput = document.getElementById('nickInput');
+
+  function openModal(){
+    overlay.classList.add('open');
+    setTimeout(function(){ nickInput.focus(); }, 320);
+  }
+  function closeModal(){
+    overlay.classList.remove('open');
+  }
+
+  buyBtn.addEventListener('click', openModal);
+  cancelBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', function(e){
+    if (e.target === overlay) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+  });
+
+  payBtn.addEventListener('click', function(){
+    var nick = nickInput.value.trim();
+    if (!nick){
+      showToast('Сначала введи никнейм ✦');
+      nickInput.focus();
+      return;
+    }
+    closeModal();
+    showToast('Заглушка: оплата для «' + nick + '» будет подключена позже');
+    nickInput.value = '';
+  });
+
+  /* ================= Кнопка скачивания ================= */
+  document.getElementById('downloadBtn').addEventListener('click', function(){
+    showToast('Скачивание app.exe началось ✦');
+  });
+})();
+</script>
+</body>
+</html>
