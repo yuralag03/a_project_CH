@@ -43,7 +43,7 @@
   html{scroll-behavior:smooth}
   body{
     background:#050201;
-    color:#f8ecd8; /* Увеличена яркость для контраста */
+    color:#f8ecd8;
     font-family:'Alegreya',Georgia,serif;
     overflow-x:hidden;
     min-height:100vh;
@@ -113,8 +113,8 @@
     font-size:clamp(1.7rem,4.5vw,2.6rem);text-align:center;margin-bottom:34px;
   }
   .card{
-    background:rgba(12, 6, 2, 0.88); /* Более тёмный фон для контраста */
-    border:1px solid rgba(255,160,60,.45); /* Более яркая граница */
+    background:rgba(12, 6, 2, 0.88);
+    border:1px solid rgba(255,160,60,.45);
     border-radius:14px;
     padding:clamp(24px,5vw,44px);
     box-shadow:0 0 30px rgba(255,110,10,.1), inset 0 0 60px rgba(255,110,10,.05);
@@ -154,7 +154,7 @@
 
   /* ---------- Скачивание ---------- */
   .download-wrap{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
-  .download-note{color:#d4b896;font-size:.95rem} /* Увеличен контраст */
+  .download-note{color:#d4b896;font-size:.95rem}
   .download-hint{color:#8a6a45;font-size:.85rem;font-style:italic}
   .file-badge{
     display:inline-flex;align-items:center;gap:8px;
@@ -169,19 +169,18 @@
   .pass-price .price{font-family:'Yeseva One',serif;font-size:clamp(3rem,8vw,4.5rem)}
   .pass-price .per{color:#e0b87a;margin-top:6px;font-size:1.1rem;letter-spacing:.05em}
   .pass-list{list-style:none;display:flex;flex-direction:column;gap:14px}
-  .pass-list li{padding-left:28px;position:relative;color:#f8ecd8} /* Увеличен контраст */
+  .pass-list li{padding-left:28px;position:relative;color:#f8ecd8}
   .pass-list li::before{
     content:'✦';position:absolute;left:0;top:2px;color:#ffaa30;
     text-shadow:0 0 12px rgba(255,150,40,.9);
   }
-  .pass-actions{grid-column:1/-1;text-align:center;margin-top:12px}
 
   /* ---------- Описание ---------- */
   .stub-block{
     border:1px solid rgba(255,160,60,.5);
     border-radius:10px;padding:30px 32px;position:relative;
     background:rgba(255,140,30,.06);
-    color:#f0dcc0; /* Увеличен контраст */
+    color:#f0dcc0;
     line-height:1.8;font-size:1.1rem;
   }
   .stub-block .stub-label{
@@ -198,32 +197,6 @@
     text-align:center;padding:40px 20px 46px;color:#9a7a55;font-size:.9rem;
     border-top:1px solid rgba(255,150,50,.2);margin-top:30px;
   }
-
-  /* ---------- Модальное окно ---------- */
-  .modal-overlay{
-    position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.8);backdrop-filter:blur(4px);
-    display:flex;align-items:center;justify-content:center;padding:20px;
-    opacity:0;visibility:hidden;transition:opacity .3s, visibility .3s;
-  }
-  .modal-overlay.open{opacity:1;visibility:visible}
-  .modal-box{
-    width:min(460px,100%);background:#0f0804;border:1px solid rgba(255,160,60,.5);
-    border-radius:14px;padding:34px 30px;text-align:center;
-    box-shadow:0 0 60px rgba(255,120,20,.3);
-    transform:translateY(24px) scale(.96);transition:transform .3s ease;
-  }
-  .modal-overlay.open .modal-box{transform:translateY(0) scale(1)}
-  .modal-box h3{font-family:'Yeseva One',serif;font-size:1.6rem;margin-bottom:8px}
-  .modal-box .modal-price{font-family:'Yeseva One',serif;font-size:2.4rem;margin:14px 0 4px}
-  .modal-box p{color:#f0dcc0;font-size:1rem;line-height:1.6}
-  .modal-box input{
-    width:100%;margin:20px 0 6px;padding:12px 16px;border-radius:8px;
-    background:#080402;border:1px solid rgba(255,160,60,.5);color:#f8ecd8;
-    font-family:'Alegreya',serif;font-size:1rem;outline:none;transition:border-color .25s, box-shadow .25s;
-  }
-  .modal-box input:focus{border-color:#ffaa30;box-shadow:0 0 16px rgba(255,150,40,.4)}
-  .modal-box input::placeholder{color:#8a6a45}
-  .modal-buttons{display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap}
 
   /* ---------- Тост ---------- */
   .toast{
@@ -287,9 +260,6 @@
             <li>Участие в жизни сообщества</li>
             <li>Все обновления бесплатно</li>
           </ul>
-          <div class="pass-actions">
-            <button class="btn btn-primary" id="buyBtn">Получить проходку</button>
-          </div>
         </div>
       </div>
     </section>
@@ -313,20 +283,6 @@
   <footer>
     © 2026 a~project
   </footer>
-</div>
-
-<!-- МОДАЛКА ПОЛУЧЕНИЯ ПРОХОДКИ -->
-<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-box">
-    <h3 id="modalTitle" class="glow-text">Получение проходки</h3>
-    <p>Введи свой ник на проекте — проходка привяжется к нему автоматически.</p>
-    <div class="modal-price glow-text">FREE</div>
-    <input type="text" id="nickInput" placeholder="Твой никнейм" maxlength="24">
-    <div class="modal-buttons">
-      <button class="btn btn-primary" id="payBtn">Получить</button>
-      <button class="btn btn-ghost" id="cancelBtn">Отмена</button>
-    </div>
-  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -429,42 +385,6 @@
     if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 3200);
   }
-
-  /* ================= Модалка ================= */
-  var overlay = document.getElementById('modalOverlay');
-  var buyBtn = document.getElementById('buyBtn');
-  var cancelBtn = document.getElementById('cancelBtn');
-  var payBtn = document.getElementById('payBtn');
-  var nickInput = document.getElementById('nickInput');
-
-  function openModal(){
-    overlay.classList.add('open');
-    setTimeout(function(){ nickInput.focus(); }, 320);
-  }
-  function closeModal(){
-    overlay.classList.remove('open');
-  }
-
-  buyBtn.addEventListener('click', openModal);
-  cancelBtn.addEventListener('click', closeModal);
-  overlay.addEventListener('click', function(e){
-    if (e.target === overlay) closeModal();
-  });
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
-  });
-
-  payBtn.addEventListener('click', function(){
-    var nick = nickInput.value.trim();
-    if (!nick){
-      showToast('Сначала введи никнейм ✦');
-      nickInput.focus();
-      return;
-    }
-    closeModal();
-    showToast('Проходка для «' + nick + '» успешно получена (FREE) ✦');
-    nickInput.value = '';
-  });
 
   /* ================= Кнопка скачивания ================= */
   document.getElementById('downloadBtn').addEventListener('click', function(){
